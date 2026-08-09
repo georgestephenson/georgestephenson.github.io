@@ -8,7 +8,21 @@
   {% seo %}
 
   <link rel="icon" href="{{ '/img/favicon.svg' | relative_url }}" type="image/svg+xml">
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+
+  {% comment %}
+    style.css lives at a stable URL behind a four-hour max-age, so a reader who
+    already has it cached can meet new HTML with the previous deploy's CSS -
+    markup that relies on a rule added this deploy then renders unstyled. Keying
+    the URL to the commit retires the old copy the moment the site changes.
+    site.github comes from jekyll-github-metadata and is only populated by the
+    Pages build, so local previews fall back to the build time.
+  {% endcomment %}
+  {%- if site.github.build_revision -%}
+    {%- assign css_version = site.github.build_revision -%}
+  {%- else -%}
+    {%- assign css_version = site.time | date: '%s' -%}
+  {%- endif -%}
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ css_version }}">
   {% feed_meta %}
 
   {% comment %} Apply the saved theme before first paint to avoid a flash. {% endcomment %}
