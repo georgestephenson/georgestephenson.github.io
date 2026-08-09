@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Gemini can generate normal maps"
+title: "Gemini 3 Pro can generate normal maps"
 description: "While using Google Gemini to generate art for a game project, I discovered it can generate accurate normal maps."
 date: 2026-08-09
 category: software
@@ -12,7 +12,7 @@ image:
   alt: "Character artwork, its normal map, and the finished trading card lit in engine"
 ---
 
-Gemini can generate normal maps for your 2D artwork, so it's a cheap and easy way to generate 3D effects with AI.
+Gemini 3 Pro can generate normal maps for your 2D artwork, so it's a cheap and easy way to generate 3D effects with AI.
 
 {% include figure.html
    src="/img/posts/gemini-normal-maps/aldo-marvel-collage.webp"
