@@ -274,16 +274,20 @@ a:hover { color: var(--accent); }
   color: var(--accent);
 }
 
-/* Keep the header on one line on phones by tightening the gaps. */
+/* Keep the header on one line on phones by tightening the gaps and shrinking
+   the icons - three social icons only fit a 390px viewport at these sizes. */
 @media (max-width: 480px) {
-  .site-header { padding: 0.85rem 0.75rem; }
+  .site-header { padding: 0.85rem 0.5rem; }
   .site-title { font-size: 1rem; }
-  .site-nav { gap: 0.6rem; }
+  .site-nav { gap: 0.5rem; }
+
+  .site-nav a { font-size: 0.9rem; }
 
   .site-nav a,
   .social-links,
   .theme-toggle { margin-left: 0; }
-  .social-links { gap: 0.5rem; }
+  .social-links { gap: 0.4rem; }
+  .social-links svg { width: 18px; height: 18px; }
 }
 
 /* ---- Buttons ---- */
