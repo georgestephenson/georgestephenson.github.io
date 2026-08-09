@@ -28,7 +28,7 @@ I was using Google Gemini to generate art for a trading card game mobile app. I'
 
 After making the 3D viewer for the cards, I was experimenting with typical trading card effects, like holographic foil. Then I thought: what would really make the cards come to life? What if they had depth in 3D?
 
-I don't have the time, talent or inclination to make accurate 3D renders of these hyper-realistic portraits. So I attached the source artwork in my Google Gemini prompt, asking for a normal map, and sure enough, out it comes. It was just a case of asking Claude Code to apply normal maps in the 3D scene after that.
+I don't have the time, talent or inclination to make accurate 3D renders of these hyper-realistic portraits. So I attached the source artwork in my Google Gemini prompt, asking for a normal map, and sure enough, out it comes{% include sidenote.html text="My metric for how accurate these normal maps are is whether they look cool to me or not. In that sense, I am essentially the first vibe normal mapper." %}. It was just a case of asking Claude Code to apply normal maps in the 3D scene after that.
 
 ## In motion
 
