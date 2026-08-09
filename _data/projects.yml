@@ -1,5 +1,32 @@
 # Single source for the /projects/ page and the home-page "Projects" summary.
-# `repo` is owner/name — the "View on GitHub" link is built from it.
+# `repo` is owner/name - the "View on GitHub" link is built from it.
+
+- name: demake
+  tagline: TypeScript · pnpm workspace · retro toolchains
+  url: https://georgestephenson.github.io/demake/
+  url_label: Open the app
+  repo: georgestephenson/demake
+  summary: A toolchain that turns modern assets and simple code into real 8/16-bit ROMs.
+  description: >-
+    One source project compiles to every mainstream retro console
+    and handheld. My simple scripting language, Demotic,
+    compiles to playable ROMs, and your art and music converts to compatible outputs. Everything is verified against emulated hardware in
+    CI, so the output has pixel-perfect accuracy.
+
+- name: Beck
+  tagline: Rust compiler · event sourcing · Kubernetes
+  url: https://geosona.com/beck/
+  url_label: Read the docs
+  repo: georgestephenson/beck
+  summary: One language for the frontend, the backend, the database, the container and the cluster.
+  description: >-
+    A language where a website is a pure function of state, state is a durable
+    fold over an event stream, and infrastructure is a function of the program.
+    One program compiles into browser patch-streams, native services,
+    incrementally-maintained views, reproducible OCI images and a Kubernetes
+    object graph - no routes, no JSON, no SQL, no migrations, no
+    <code>Dockerfile</code>, and no hand-written JavaScript. Placement across
+    client and server is inferred by the compiler, which can show its working.
 
 - name: Best Books Guide
   tagline: React 19 · Fastify · PostgreSQL · AWS · Terraform
@@ -9,23 +36,10 @@
   summary: A curated books guide that doubles as a full-stack sandbox on AWS.
   description: >-
     A curated guide to the best books across subjects, with reading-progress
-    tracking. It doubles as a full-stack sandbox — a TypeScript React front end,
+    tracking. It doubles as a full-stack sandbox - a TypeScript React front end,
     a Fastify API on Node, PostgreSQL and Redis, all provisioned on AWS with
     Terraform and Ansible and shipped through GitHub Actions with zero-downtime
     deploys from <code>main</code>.
-
-- name: demake
-  tagline: TypeScript · pnpm workspace · retro toolchains
-  url: https://georgestephenson.github.io/demake/
-  url_label: Open the app
-  repo: georgestephenson/demake
-  summary: A toolchain that turns modern assets and simple code into real 8/16-bit ROMs.
-  description: >-
-    Convert art, music and simple code into
-    hardware-compliant retro cartridges for every mainstream retro console
-    and handheld. My simple scripting language, Demotic,
-    compiles to playable ROMs, and your art and music converts to compatible outputs. Everything is verified against emulated hardware in
-    CI, so the output has pixel-perfect accuracy.
 
 - name: Zomb Boy
   tagline: Game Boy Color · Z80 assembly

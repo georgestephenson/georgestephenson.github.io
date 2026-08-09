@@ -2,7 +2,7 @@
 layout: default
 # No title here so jekyll-seo-tag uses "George Stephenson | Tech Lead"
 # (site title + tagline) for the landing page.
-description: George Stephenson — Tech Lead in London. I build enterprise systems and grow the teams behind them.
+description: George Stephenson - Tech Lead in London. I build enterprise systems and grow the teams behind them.
 # Explicit page-level image so jekyll-seo-tag emits og:image / twitter:image reliably.
 image: /img/george.webp
 ---
@@ -16,11 +16,11 @@ image: /img/george.webp
       <span class="eyebrow-item">
         <svg class="eyebrow-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>London, UK</span>
     </p>
-    <h1 class="hero-title">I build enterprise systems — and grow the teams behind them.</h1>
+    <h1 class="hero-title">I build enterprise systems - and grow the teams behind them.</h1>
     <p class="hero-lede">
       9 years delivering mission-critical software for Fortune&nbsp;500 clients and
       global companies. I lead architecture, modernise legacy codebases, and ship
-      complex integrations — while mentoring the developers who
+      complex integrations - while mentoring the developers who
       keep them running.
     </p>
     <p class="hero-actions">
@@ -32,7 +32,7 @@ image: /img/george.webp
 
 {% comment %} The current role is always shown; the rest of the timeline and the
 certifications live in the collapsible region below, revealed by the button.
-Everything renders expanded without JS — the toggle script collapses it on load. {% endcomment %}
+Everything renders expanded without JS - the toggle script collapses it on load. {% endcomment %}
 <ol class="timeline timeline-lead">
   <li>
     <span class="timeline-when">2026 –</span>
@@ -60,8 +60,8 @@ Everything renders expanded without JS — the toggle script collapses it on loa
         <div class="timeline-main">
           <span class="timeline-role">Lead Software Developer &amp; Team Lead</span>
           <span class="timeline-org">PDMS · Isle of Man</span>
-          <p>Lead engineer for GSIS — a global BOM system handling 100,000+ product revisions
-          and 500,000+ parts across 30+ brands — and for major enhancements to BORIS, a
+          <p>Lead engineer for GSIS - a global BOM system handling 100,000+ product revisions
+          and 500,000+ parts across 30+ brands - and for major enhancements to BORIS, a
           vessel and crew management system for one of the world's largest ship registries.
           Managed a hybrid team of 6 while staying hands-on, refactored a legacy ASP.NET
           codebase (DI with Autofac, XUnit) for measurable gains in code health and delivery
@@ -162,7 +162,7 @@ Everything renders expanded without JS — the toggle script collapses it on loa
 ## Projects
 
 <ul class="post-list">
-  {% for project in site.data.projects %}
+  {% for project in site.data.projects limit:3 %}
     <li>
       <a href="{{ project.url }}" target="_blank" rel="noopener">{{ project.name }}</a>
       <span class="post-list-date">{{ project.tagline }}</span>
