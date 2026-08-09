@@ -1,0 +1,33 @@
+{%- comment -%}
+  Silent looping video figure - the moving counterpart to figure.html.
+
+  The clips have no audio track, so they behave like a GIF: muted, looping and
+  started automatically once scrolled into view (see the .post-video block in
+  post.html). Three things follow from that:
+
+  - `preload="none"` plus a poster means a clip costs nothing until the reader
+    reaches it. The poster is the clip's own first frame, so there is no jump
+    when playback starts.
+  - `controls` is what satisfies WCAG 2.2.2: motion that starts on its own and
+    runs past five seconds needs a way to stop it.
+  - width/height are the intrinsic pixel dimensions, reserving the right box
+    before the poster decodes so the column does not shift.
+
+  Required: src, poster, width, height, alt. Optional: caption.
+  `alt` names the clip for assistive tech; `caption` is the visible text.
+{%- endcomment -%}
+<figure class="video-figure">
+  <video class="post-video" playsinline muted loop controls preload="none"
+         poster="{{ include.poster | relative_url }}"
+         width="{{ include.width }}" height="{{ include.height }}"
+         aria-label="{{ include.alt }}">
+    <source src="{{ include.src | relative_url }}" type="video/mp4">
+  </video>
+  {%- if include.caption %}
+  {%- comment %}
+    markdownify so captions can contain links/emphasis; it wraps output in <p>,
+    which is invalid inside <figcaption>, so unwrap it.
+  {%- endcomment %}
+  <figcaption>{{ include.caption | markdownify | remove: '<p>' | remove: '</p>' | strip }}</figcaption>
+  {%- endif %}
+</figure>

@@ -4,7 +4,7 @@ export default {
   site: 'http://localhost:4000',
 
   scanner: {
-    // Discover pages by crawling internal links rather than the sitemap —
+    // Discover pages by crawling internal links rather than the sitemap -
     // the built sitemap.xml holds production URLs, not localhost.
     sitemap: false,
     crawler: true,

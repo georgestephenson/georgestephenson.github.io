@@ -191,7 +191,7 @@ a:hover { color: var(--accent); }
 }
 
 /* Visually hidden but still focusable, so keyboard/AT users can toggle the note
-   (never display:none — that drops it from the tab order and the a11y tree). */
+   (never display:none - that drops it from the tab order and the a11y tree). */
 .sidenote-toggle {
   position: absolute;
   width: 1px;
@@ -236,7 +236,7 @@ a:hover { color: var(--accent); }
 }
 
 /* Wide screens: once revealed, float the note into the right margin.
-   No display here — that is left to the :checked rule above, so the note stays
+   No display here - that is left to the :checked rule above, so the note stays
    hidden until the reference is clicked at this width too. */
 @media (min-width: 1280px) {
   .sidenote {
@@ -302,7 +302,7 @@ a:hover { color: var(--accent); }
 .btn:hover { border-color: var(--accent); }
 .btn:active { transform: translateY(1px); }
 
-/* Fixed mid-blue in both themes — in dark mode --accent is a pale blue that
+/* Fixed mid-blue in both themes - in dark mode --accent is a pale blue that
    washes out behind white text, so the primary button pins its own shade. */
 .btn-primary {
   background: #2563eb;
@@ -516,7 +516,7 @@ a:hover { color: var(--accent); }
 
 /* The lead role is the only <li> in its list, so it matches both :first-child
    and :last-child and their rail rules cancel out. Re-run the line from the dot
-   to the bottom — the selector matches the base last-child rule's specificity so
+   to the bottom - the selector matches the base last-child rule's specificity so
    this later declaration wins. It flows into the expanded list (or points at the
    toggle when collapsed). */
 .timeline-lead li:first-child .timeline-node::before { top: 0.7rem; bottom: 0; height: auto; }
@@ -559,7 +559,7 @@ a:hover { color: var(--accent); }
 .collapsible-inner .certs { margin: 1.5rem 0 0; }
 
 /* The toggle is a mini timeline row that continues the rail: a "More" marker in
-   the year column, the node on the rail, and the button in the text column — so
+   the year column, the node on the rail, and the button in the text column - so
    it reads as the timeline's terminal entry. It sits directly under the current
    role (margin-top 0) and is removed entirely once the section is revealed, so
    there is no collapsed/expanded variant to style. */
@@ -820,6 +820,20 @@ a:hover { color: var(--accent); }
   color: var(--muted);
   font-size: 0.9rem;
   font-style: italic;
+}
+
+/*
+  Silent looping clips (_includes/video.html). The width/height attributes hold
+  the aspect ratio, so `height: auto` scales them down inside the column without
+  the box collapsing before the poster decodes.
+*/
+.post .video-figure video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 8px;
+  background: var(--code-bg);
 }
 
 /*

@@ -18,5 +18,5 @@ description: Notes on what I'm learning and building.
 </ul>
 
 {% if site.posts.size == 0 %}
-_No posts yet — check back soon._
+_No posts yet - check back soon._
 {% endif %}

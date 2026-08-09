@@ -10,3 +10,7 @@ node_modules/
 .unlighthouse/
 
 settings.local.json
+
+# Pre-optimisation originals of anything under img/ and video/. Kept locally so
+# a source file can be re-encoded at different settings; far too heavy to track.
+.img-backup/

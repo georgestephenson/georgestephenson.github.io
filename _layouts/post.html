@@ -35,8 +35,8 @@ layout: default
     if (!headings.length) return;
 
     var sections = headings.map(function (heading) {
-      // The heading keeps its id — anchor links from the contents list still land
-      // on it — and the section body moves into a collapsible region after it.
+      // The heading keeps its id - anchor links from the contents list still land
+      // on it - and the section body moves into a collapsible region after it.
       var region = document.createElement('div');
       region.className = 'collapsible collapsed';
       region.id = heading.id + '-body';
@@ -100,7 +100,7 @@ layout: default
       section.hint.textContent = expanded ? 'Hide' : 'Show';
     }
 
-    // Linking to an appendix — from the contents list, or an external deep link —
+    // Linking to an appendix - from the contents list, or an external deep link -
     // opens it, otherwise the anchor would land on a heading with nothing under it.
     function revealHash(hash) {
       var id = hash ? decodeURIComponent(hash.replace(/^#/, '')) : '';
@@ -116,8 +116,8 @@ layout: default
 
       if (section.button.getAttribute('aria-expanded') !== 'true') setExpanded(section, true);
 
-      // Headings read best at the top; anything else — a citation marker a
-      // reference's back-link points at, say — is centred so its sentence shows.
+      // Headings read best at the top; anything else - a citation marker a
+      // reference's back-link points at, say - is centred so its sentence shows.
       var where = target === section.heading ? { block: 'start' } : { block: 'center' };
 
       target.scrollIntoView(where);
@@ -144,6 +144,55 @@ layout: default
 
     window.addEventListener('hashchange', function () { revealHash(location.hash); });
     revealHash(location.hash);
+  })();
+</script>
+
+<script>
+  (function () {
+    // Silent looping clips (_includes/video.html) ship with preload="none", so
+    // they cost nothing but their poster until the reader actually reaches them.
+    // This starts each one when it scrolls into view and pauses it on the way
+    // out - GIF-like, without downloading every clip up front.
+    var videos = Array.prototype.slice.call(document.querySelectorAll('.post-video'));
+    if (!videos.length) return;
+
+    // Someone who has asked for less motion gets the poster and the controls,
+    // and decides for themselves whether anything moves.
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (still.matches || !('IntersectionObserver' in window)) return;
+
+    videos.forEach(function (video) {
+      // Distinguishes our own pause() from the reader pressing pause: once they
+      // stop a clip by hand, scrolling past it must not start it again.
+      var ours = false;
+
+      video.addEventListener('pause', function () {
+        if (!ours) video.dataset.paused = 'by-reader';
+      });
+      video.addEventListener('play', function () {
+        delete video.dataset.paused;
+      });
+
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            if (video.dataset.paused) return;
+            // Only now is the clip worth fetching.
+            video.preload = 'auto';
+            // Autoplay can still be refused (a data-saver setting, say); the
+            // poster and controls remain, so there is nothing to recover from.
+            var started = video.play();
+            if (started) started.catch(function () {});
+          } else if (!video.paused) {
+            ours = true;
+            video.pause();
+            ours = false;
+          }
+        });
+      // A little margin so a clip is already running by the time it is properly
+      // on screen, and a quarter visible before it counts as "in view".
+      }, { rootMargin: '200px 0px', threshold: 0.25 }).observe(video);
+    });
   })();
 </script>
 
@@ -187,7 +236,7 @@ layout: default
       return getComputedStyle(root).getPropertyValue(name).trim();
     }
 
-    // Mermaid's stock palette is fixed light — most visibly a cream #ffffde
+    // Mermaid's stock palette is fixed light - most visibly a cream #ffffde
     // subgraph fill that fights a dark page. Driving the 'base' theme from the
     // site's own custom properties keeps diagrams in whichever theme is showing.
     // Every value here is a solid colour: mermaid derives further shades from
@@ -216,7 +265,7 @@ layout: default
 
     // Mermaid sizes an SVG to `max-width: <natural width>` with `width: 100%`,
     // so a diagram wider than the column is scaled down however far it takes to
-    // fit — on a phone that shrinks a dense diagram's labels to a few pixels.
+    // fit - on a phone that shrinks a dense diagram's labels to a few pixels.
     // Allow a modest shrink (a diagram slightly too wide shouldn't scroll), and
     // below that floor pin the width so the figure scrolls instead: it is
     // overflow-x: auto, and scrolling keeps the labels readable.

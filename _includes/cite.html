@@ -13,7 +13,7 @@
         note: Optional gloss on what the source says.
 
   The number is the source's position in that list, so list sources in the order
-  they are first cited. Citing the same source twice reuses its number — unlike
+  they are first cited. Citing the same source twice reuses its number - unlike
   sidenotes, which are numbered per occurrence.
 
   _layouts/post.html renders the matching list (via references.html) whenever a
@@ -28,7 +28,7 @@
 {%- else -%}
   {%- comment -%}
     The back-link in the reference list points at the first citation, so only
-    that one carries the id — repeat citations would otherwise duplicate it.
+    that one carries the id - repeat citations would otherwise duplicate it.
   {%- endcomment -%}
   {%- assign ref_seen_marker = include.id | prepend: "|" | append: "|" -%}
   {%- assign ref_seen = cite_ids_seen | default: "" -%}
