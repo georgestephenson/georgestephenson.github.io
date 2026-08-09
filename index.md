@@ -42,7 +42,7 @@ Everything renders expanded without JS - the toggle script collapses it on load.
       <span class="timeline-role">Lead Software Developer</span>
       <span class="timeline-org">Engage Education · London</span>
       <p>Building an onshore development team from scratch and leading the re-platforming
-      of an enterprise .NET Framework solution to .NET&nbsp;10 on Azure with microservices
+      of an enterprise solution to .NET&nbsp;10 on Azure with microservices
       and message-driven architecture. Established automated testing (XUnit, Vitest,
       Playwright) and Azure DevOps CI/CD, and pioneered spec-driven AI development
       workflows with Claude Code.</p>
